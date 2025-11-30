@@ -17,7 +17,7 @@ jobs:
     with:
       image-name: ${{ github.event.repository.name }}
       aws-account-id: "307946676923"
-      aws-region: us-east-1
+      aws-region: ap-northeast-1
       service-type: codeland-api
 
   deploy-codeland-api:
@@ -28,5 +28,5 @@ jobs:
     with:
       image-name: ${{ github.event.repository.name }}
       aws-account-id: "307946676923"
-      aws-region: us-east-1
+      aws-region: ap-northeast-1
       service-type: codeland-api
