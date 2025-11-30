@@ -1,3 +1,5 @@
+version: "3.8"
+
 services:
   backend:
     container_name: backend
@@ -5,30 +7,31 @@ services:
       context: ./backend
       dockerfile: Dockerfile-dev
     ports:
-      - "5001:${PORT:-80}"
+      - "${PORT:-5001}:5001"
     environment:
-      - FLASK_APP=project/__init__.py
-      - FLASK_DEBUG=1
-      - APP_SETTINGS=project.config.DevelopmentConfig
-      - DB_USER=postgres
-      - DB_PASSWORD=postgres
-      - DB_URL=${DB_URL:-db}
-      - DB_PORT=${DB_PORT:-5432}
-      - DB_NAME=${DB_NAME:-dev}
-      - SECRET_KEY=my_precious
-      - PORT=${PORT:-80}
+      FLASK_APP: project/__init__.py
+      FLASK_DEBUG: 1
+      APP_SETTINGS: project.config.DevelopmentConfig
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      DB_URL: db
+      DB_PORT: 5432
+      DB_NAME: dev
+      SECRET_KEY: my_precious
+      PORT: 5001
     depends_on:
-      - db
-    links:
       - db
 
   db:
     container_name: db
-    build:
-      context: ./backend/project/database
-      dockerfile: Dockerfile
+    image: postgres:15
     ports:
-      - 5435:5432
+      - "5435:5432"
     environment:
-      - POSTGRES_USER=postgres
-      - POSTGRES_PASSWORD=postgres
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

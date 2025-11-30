@@ -31,7 +31,7 @@ env:
   ECS_TASK_DEFINITION: ./backend/taskdef_dev.json
   ENVIRONMENT: develop
   # TODO: Thay thế bằng giá trị môi trường của bạn
-  SECRET_ARN: rds!db-321d2a63-7f6e-4e9a-ae36-85716ab3c38b
+  SECRET_ARN: rds!db-9d45e48d-485e-4202-889e-e704486e1a83-yn5xq5
   
 
 permissions:
